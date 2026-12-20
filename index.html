@@ -7,7 +7,16 @@
   <meta property="og:title" content="شركة الكويت للتبريد والتكييف | بورسعيد">
   <meta property="og:description" content="بيع وتركيب وصيانة أجهزة التكييف في بورسعيد. تواصل معنا عبر الهاتف أو واتساب.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="الكويت للتبريد">
+  <meta name="format-detection" content="telephone=no">
   <title>شركة الكويت للتبريد والتكييف | بورسعيد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     :root { --primary: #0066cc; --bg: #f4f7fa; --card-bg: #ffffff; --text: #1e293b; --text-muted: #64748b; --shadow: 0 10px 25px rgba(0, 102, 204, 0.08); }
@@ -42,8 +51,9 @@
     .map-box iframe { display: block; width: 100%; height: 380px; border: 0; }
     .float-wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; padding: 15px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); z-index: 100; }
     .share-btn { position: fixed; bottom: 20px; left: 20px; background: #334155; color: white; padding: 13px 18px; border: 0; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(15, 23, 42, 0.25); z-index: 100; }
+    .ios-install { display: none; position: fixed; right: 20px; bottom: 88px; z-index: 100; padding: 13px 18px; border: 0; border-radius: 50px; background: #0066cc; color: white; font: inherit; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(0, 102, 204, 0.25); }
     footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 0.9rem; margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); }
-    @media (max-width: 480px) { .hero h1 { font-size: 1.6rem; } .theme-btn { top: 12px; left: 12px; } .float-wa, .share-btn { bottom: 12px; padding: 11px 14px; font-size: 0.9rem; } .map-box iframe { height: 300px; } }
+    @media (max-width: 480px) { .hero h1 { font-size: 1.6rem; } .theme-btn { top: 12px; left: 12px; } .float-wa, .share-btn { bottom: 12px; padding: 11px 14px; font-size: 0.9rem; } .ios-install { right: 12px; bottom: 68px; padding: 11px 14px; font-size: 0.9rem; } .map-box iframe { height: 300px; } }
   </style>
 </head>
 <body>
@@ -115,6 +125,7 @@
   </main>
   <a href="https://wa.me/201221753353" target="_blank" rel="noopener noreferrer" class="float-wa">💬 واتساب المبيعات</a>
   <button class="share-btn" onclick="shareWebsite()" type="button">🔗 مشاركة الموقع</button>
+  <button class="ios-install" id="iosInstallButton" onclick="showIOSInstallGuide()" type="button">📲 إضافة للشاشة الرئيسية</button>
   <footer>© 2026 شركة الكويت للتبريد والتكييف - بورسعيد. جميع الحقوق محفوظة.</footer>
   <script>
     function toggleTheme() { document.body.classList.toggle('dark-mode'); }
@@ -150,6 +161,20 @@
       } else {
         prompt('انسخ رابط الموقع لمشاركته:', location.href);
       }
+    }
+
+    function showIOSInstallGuide() {
+      alert('على iPhone أو iPad:\n1. افتح زر المشاركة أسفل Safari.\n2. اختر "إضافة إلى الشاشة الرئيسية".\n3. اضغط "إضافة".');
+    }
+
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.navigator.standalone) {
+      document.getElementById('iosInstallButton').style.display = 'block';
+    }
+
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
