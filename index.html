@@ -38,10 +38,12 @@
     .whatsapp-btn { background: #25d366; margin-top: 10px; }
     .facebook-btn { background: #1877f2; margin-top: 10px; }
     .map-btn { background: #e4483d; margin-top: 10px; }
+    .map-box { overflow: hidden; margin: 20px 0 12px; border-radius: 20px; box-shadow: var(--shadow); }
+    .map-box iframe { display: block; width: 100%; height: 380px; border: 0; }
     .float-wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; padding: 15px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); z-index: 100; }
     .share-btn { position: fixed; bottom: 20px; left: 20px; background: #334155; color: white; padding: 13px 18px; border: 0; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(15, 23, 42, 0.25); z-index: 100; }
     footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 0.9rem; margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); }
-    @media (max-width: 480px) { .hero h1 { font-size: 1.6rem; } .theme-btn { top: 12px; left: 12px; } .float-wa, .share-btn { bottom: 12px; padding: 11px 14px; font-size: 0.9rem; } }
+    @media (max-width: 480px) { .hero h1 { font-size: 1.6rem; } .theme-btn { top: 12px; left: 12px; } .float-wa, .share-btn { bottom: 12px; padding: 11px 14px; font-size: 0.9rem; } .map-box iframe { height: 300px; } }
   </style>
 </head>
 <body>
@@ -99,6 +101,16 @@
       <div class="card"><h3>قسم المبيعات</h3><p>للاستفسار عن الأسعار والأجهزة</p><a href="tel:01221753353" class="btn call-btn">📞 01221753353</a><a href="https://wa.me/201221753353" target="_blank" rel="noopener noreferrer" class="btn whatsapp-btn">💬 واتساب المبيعات</a></div>
       <div class="card"><h3>الصيانة والتركيبات</h3><p>لحجز موعد صيانة أو تركيب فوري</p><a href="tel:01229691904" class="btn call-btn">🛠️ 01229691904</a><a href="https://wa.me/201229691904" target="_blank" rel="noopener noreferrer" class="btn whatsapp-btn">💬 واتساب الصيانة والتركيبات</a></div>
       <div class="card"><h3>📍 العنوان والمواعيد</h3><p>بورسعيد - حي الكويت - شارع الصباح - عمارة 41</p><p style="margin-top:10px; font-weight:bold; color:var(--primary);">يوميًا: 10:00 ص - 11:00 م<br>(الجمعة إجازة)</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF+%D8%AD%D9%8A+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+41" target="_blank" rel="noopener noreferrer" class="btn map-btn">📍 افتح موقع الشركة على الخريطة</a><a href="https://www.facebook.com/share/1K8pZPwVYw/" target="_blank" rel="noopener noreferrer" class="btn facebook-btn">صفحتنا على فيسبوك</a></div>
+    </div>
+    <h2 class="section-title">📍 موقعنا على الخريطة</h2>
+    <div class="map-box">
+      <iframe
+        title="موقع شركة الكويت للتبريد والتكييف في بورسعيد"
+        src="https://www.google.com/maps?q=%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF+%D8%AD%D9%8A+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+41&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
     </div>
   </main>
   <a href="https://wa.me/201221753353" target="_blank" rel="noopener noreferrer" class="float-wa">💬 واتساب المبيعات</a>
